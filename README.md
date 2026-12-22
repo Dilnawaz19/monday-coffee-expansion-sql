@@ -275,9 +275,12 @@ FROM city_rent AS cr
 JOIN city_table AS ct ON cr.city_name = ct.city_name
 ORDER BY ct.total_revenue DESC;
 ```
-Recommendations
+## Recommendations
+
 After analyzing the data, the recommended top three cities for new store openings are:
-Priority	City	Key Highlights
-1	Pune	Average rent per customer is very low, highest total revenue, and average sales per customer is also high.
-2	Delhi	Highest estimated coffee consumers at 7.7 million, 68 total customers, and average rent per customer is 330 (still under 500).
-3	Jaipur	Highest number of customers (69), average rent per customer is very low at 156, and average sales per customer is strong at 11.6k.
+
+| Priority | City | Key Highlights |
+| :--- | :--- | :--- |
+| 1 | **Pune** | Average rent per customer is very low, highest total revenue, and average sales per customer is also high. |
+| 2 | **Delhi** | Highest estimated coffee consumers at 7.7 million, 68 total customers, and average rent per customer is 330 (still under 500). |
+| 3 | **Jaipur** | Highest number of customers (69), average rent per customer is very low at 156, and average sales per customer is strong at 11.6k. |
