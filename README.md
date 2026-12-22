@@ -1,7 +1,7 @@
 <h1 align="center">☕ Monday Coffee Expansion SQL Project</h1>
 
 <p align="center">
-  <img src="https://github.com/najirh/Monday-Coffee-Expansion-Project-P8/blob/main/1.png" alt="Monday Coffee Logo" width="400"/>
+  <alt="Monday Coffee Logo" width="400"/>
 </p>
 
 ![Company Logo](https://github.com/najirh/Monday-Coffee-Expansion-Project-P8/blob/main/1.png)
