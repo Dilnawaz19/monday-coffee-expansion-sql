@@ -1,4 +1,17 @@
-Monday Coffee Expansion SQL ProjectObjectiveThe goal of this project is to analyze the sales data of Monday Coffee, a company that has been selling its products online since January 2023, and to recommend the top three major cities in India for opening new coffee shop locations based on consumer demand, revenue, rental economics, and sales performance.Database Schema & Import OrderImport the CSV files in this exact order to satisfy foreign-key constraints:cityproductscustomerssalesTables: city, customers, products, salesSQL Dialect: PostgreSQL-- Drop tables if they already exist
+Monday Coffee Expansion SQL Project
+![Company Logo](https://github.com/najirh/Monday-Coffee-Expansion-Project-P8/blob/main/1.png)
+Objective
+The goal of this project is to analyze the sales data of Monday Coffee, a company that has been selling its products online since January 2023, and to recommend the top three major cities in India for opening new coffee shop locations based on consumer demand, revenue, rental economics, and sales performance.
+Database Schema & Import Order
+Import the CSV files in this exact order to satisfy foreign-key constraints:
+`city`
+`products`
+`customers`
+`sales`
+Tables: `city`, `customers`, `products`, `sales`
+SQL Dialect: PostgreSQL
+```sql
+-- Drop tables if they already exist
 DROP TABLE IF EXISTS sales;
 DROP TABLE IF EXISTS customers;
 DROP TABLE IF EXISTS products;
@@ -35,13 +48,22 @@ CREATE TABLE sales (
     CONSTRAINT fk_products FOREIGN KEY (product_id) REFERENCES products(product_id),
     CONSTRAINT fk_customers FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
 );
-Key Questions & SQL Queries1. Coffee Consumers CountHow many people in each city are estimated to consume coffee, given that 25% of the population does?SELECT
+```
+Key Questions & SQL Queries
+1. Coffee Consumers Count
+How many people in each city are estimated to consume coffee, given that 25% of the population does?
+```sql
+SELECT
     city_name,
     ROUND((population * 0.25) / 1000000, 2) AS coffee_consumers_in_millions,
     city_rank
 FROM city
 ORDER BY coffee_consumers_in_millions DESC;
-2. Total Revenue from Coffee Sales (Q4 2023)What is the total revenue generated from coffee sales across all cities in the last quarter of 2023?SELECT
+```
+2. Total Revenue from Coffee Sales (Q4 2023)
+What is the total revenue generated from coffee sales across all cities in the last quarter of 2023?
+```sql
+SELECT
     ci.city_name,
     SUM(s.total) AS total_revenue
 FROM sales AS s
@@ -51,14 +73,22 @@ WHERE EXTRACT(YEAR FROM s.sale_date) = 2023
   AND EXTRACT(QUARTER FROM s.sale_date) = 4
 GROUP BY ci.city_name
 ORDER BY total_revenue DESC;
-3. Sales Count for Each ProductHow many units of each coffee product have been sold?SELECT
+```
+3. Sales Count for Each Product
+How many units of each coffee product have been sold?
+```sql
+SELECT
     p.product_name,
     COUNT(s.product_id) AS coffee_sold
 FROM sales AS s
 LEFT JOIN products AS p ON p.product_id = s.product_id
 GROUP BY p.product_name
 ORDER BY coffee_sold DESC;
-4. Average Sales Amount per CityWhat is the average sales amount per customer in each city?SELECT
+```
+4. Average Sales Amount per City
+What is the average sales amount per customer in each city?
+```sql
+SELECT
     ci.city_name,
     c.customer_name,
     ROUND(AVG(s.total)::numeric, 1) AS average_sales
@@ -67,7 +97,11 @@ LEFT JOIN customers AS c ON s.customer_id = c.customer_id
 LEFT JOIN city AS ci ON c.city_id = ci.city_id
 GROUP BY ci.city_name, c.customer_name
 ORDER BY average_sales DESC;
-5. City Population and Coffee ConsumersProvide a list of cities along with their populations, estimated coffee consumers, and active unique customers.WITH city_table AS (
+```
+5. City Population and Coffee Consumers
+Provide a list of cities along with their populations, estimated coffee consumers, and active unique customers.
+```sql
+WITH city_table AS (
     SELECT
         city_name,
         ROUND((population * 0.25) / 1000000, 2) AS coffee_consumers
@@ -89,7 +123,11 @@ SELECT
 FROM city_table
 JOIN customers_table ON city_table.city_name = customers_table.city_name
 ORDER BY coffee_consumer_in_millions DESC;
-6. Top Selling Products by CityWhat are the top 3 selling products in each city based on sales volume?WITH ranked_products AS (
+```
+6. Top Selling Products by City
+What are the top 3 selling products in each city based on sales volume?
+```sql
+WITH ranked_products AS (
     SELECT
         ci.city_name,
         p.product_name,
@@ -111,14 +149,22 @@ SELECT
 FROM ranked_products
 WHERE rnk <= 3
 ORDER BY city_name, sales_volume DESC, product_name;
-7. Customer Segmentation by CityHow many unique customers are there in each city who have purchased coffee products?SELECT
+```
+7. Customer Segmentation by City
+How many unique customers are there in each city who have purchased coffee products?
+```sql
+SELECT
     ci.city_name,
     COUNT(DISTINCT c.customer_name) AS unique_customers
 FROM city AS ci
 LEFT JOIN customers AS c ON ci.city_id = c.city_id
 GROUP BY ci.city_name
 ORDER BY unique_customers DESC;
-8. Average Sale vs RentFind each city and their average sale per customer and average rent per customer.WITH city_table AS (
+```
+8. Average Sale vs Rent
+Find each city and their average sale per customer and average rent per customer.
+```sql
+WITH city_table AS (
     SELECT
         ci.city_name,
         SUM(s.total) AS total_revenue,
@@ -147,7 +193,11 @@ SELECT
 FROM city_rent AS cr
 JOIN city_table AS ct ON cr.city_name = ct.city_name
 ORDER BY ct.avg_sale_pr_cx DESC;
-9. Monthly Sales GrowthSales growth rate: Calculate the percentage growth (or decline) in sales over different time periods (monthly).WITH monthly_sales AS (
+```
+9. Monthly Sales Growth
+Sales growth rate: Calculate the percentage growth (or decline) in sales over different time periods (monthly).
+```sql
+WITH monthly_sales AS (
     SELECT
         ci.city_name,
         EXTRACT(MONTH FROM s.sale_date) AS month,
@@ -183,7 +233,11 @@ SELECT
 FROM growth_ratio
 WHERE last_month_sale IS NOT NULL
 ORDER BY city_name, year, month;
-10. Market Potential AnalysisIdentify top 3 cities based on highest sales, return city name, total sale, total rent, total customers, and estimated coffee consumers.WITH city_table AS (
+```
+10. Market Potential Analysis
+Identify top 3 cities based on highest sales, return city name, total sale, total rent, total customers, and estimated coffee consumers.
+```sql
+WITH city_table AS (
     SELECT
         ci.city_name,
         SUM(s.total) AS total_revenue,
@@ -215,4 +269,10 @@ SELECT
 FROM city_rent AS cr
 JOIN city_table AS ct ON cr.city_name = ct.city_name
 ORDER BY ct.total_revenue DESC;
-RecommendationsAfter analyzing the data, the recommended top three cities for new store openings are:PriorityCityKey Highlights1PuneAverage rent per customer is very low, highest total revenue, and average sales per customer is also high.2DelhiHighest estimated coffee consumers at 7.7 million, 68 total customers, and average rent per customer is 330 (still under 500).3JaipurHighest number of customers (69), average rent per customer is very low at 156, and average sales per customer is strong at 11.6k.
+```
+Recommendations
+After analyzing the data, the recommended top three cities for new store openings are:
+Priority	City	Key Highlights
+1	Pune	Average rent per customer is very low, highest total revenue, and average sales per customer is also high.
+2	Delhi	Highest estimated coffee consumers at 7.7 million, 68 total customers, and average rent per customer is 330 (still under 500).
+3	Jaipur	Highest number of customers (69), average rent per customer is very low at 156, and average sales per customer is strong at 11.6k.
