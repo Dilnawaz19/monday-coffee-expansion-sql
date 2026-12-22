@@ -5,17 +5,21 @@
 </p>
 
 ![Company Logo](https://github.com/najirh/Monday-Coffee-Expansion-Project-P8/blob/main/1.png)
-Objective
-The goal of this project is to analyze the sales data of Monday Coffee, a company that has been selling its products online since January 2023, and to recommend the top three major cities in India for opening new coffee shop locations based on consumer demand, revenue, rental economics, and sales performance.
-Database Schema & Import Order
+## Objective
+
+The goal of this project is to analyze the sales data of **Monday Coffee**, a company that has been selling its products online since January 2023, and to recommend the **top three major cities in India** for opening new coffee shop locations based on consumer demand, revenue, rental economics, and sales performance.
+
+## Database Schema & Import Order
+
 Import the CSV files in this exact order to satisfy foreign-key constraints:
-`city`
-`products`
-`customers`
-`sales`
-Tables: `city`, `customers`, `products`, `sales`
-SQL Dialect: PostgreSQL
-```sql
+
+1. `city`
+2. `products`
+3. `customers`
+4. `sales`
+
+- **Tables:** `city`, `customers`, `products`, `sales`
+- **SQL Dialect:** PostgreSQL```sql
 -- Drop tables if they already exist
 DROP TABLE IF EXISTS sales;
 DROP TABLE IF EXISTS customers;
