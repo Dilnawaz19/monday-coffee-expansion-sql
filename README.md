@@ -20,9 +20,10 @@ Import the CSV files in this exact order to satisfy foreign-key constraints:
 
 - **Tables:** `city`, `customers`, `products`, `sales`
 - **SQL Dialect:** PostgreSQL
--
-- ```sql
+
+```sql
 -- Drop tables if they already exist
+DROP TABLE IF EXISTS sales;
 DROP TABLE IF EXISTS sales;
 DROP TABLE IF EXISTS customers;
 DROP TABLE IF EXISTS products;
